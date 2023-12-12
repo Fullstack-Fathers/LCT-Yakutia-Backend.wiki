@@ -340,7 +340,7 @@ paths:
                   example: my password
       responses:
         '200':
-          description: Успешное выполнение, iat указывается в днях
+          description: все ок
           content:
             application/json:
               schema:
@@ -348,18 +348,15 @@ paths:
                 items:
                   type: object
                   properties:
-                    newAccessToken:
+                    accessToken:
                       type: string
                       example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-                    newRefreshToken:
+                    statusCode:
+                      type: number
+                      example: 200
+                    status:
                       type: string
-                      example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-                    accessExpiresIn:
-                      type: string
-                      example: '1d'
-                    refreshExpiresIn:
-                      type: string
-                      example: '7d'
+                      example: 'successfully'
         '401':
           description: Неавторизованный доступ
           content:
@@ -367,9 +364,15 @@ paths:
               schema:
                 type: object
                 properties:
-                  error:
+                  statusCode:
+                      type: number
+                      example: 401
+                  status:
+                      type: string
+                      example: 'error'
+                  message:
                     type: string
-                    example: Неверный или истекший access-токен
+                    example: Неверный email или password
 
   /auth/registration:
     post:
@@ -384,22 +387,16 @@ paths:
               properties:
                 email:
                   type: string
-                  example: my email
-                lastname:
+                  example: 'my email'
+                name:
                   type: string
-                  example: Амантаев
-                firstname:
-                  type: string
-                  example: Артур
-                middlename:
-                  type: string
-                  example: Махмудович
+                  example: 'Артур'
                 password:
                   type: string
-                  example: my password
+                  example: 'my password'
       responses:
         '200':
-          description: Успешное выполнение, iat указывается в днях
+          description: все ок
           content:
             application/json:
               schema:
@@ -407,18 +404,15 @@ paths:
                 items:
                   type: object
                   properties:
-                    newAccessToken:
+                    accessToken:
                       type: string
                       example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-                    newRefreshToken:
+                    statusCode:
+                      type: number
+                      example: 200
+                    status:
                       type: string
-                      example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-                    accessExpiresIn:
-                      type: string
-                      example: '1d'
-                    refreshExpiresIn:
-                      type: string
-                      example: '7d'
+                      example: 'successfully'
         '409':
           description: Пользователь с таким email уже зарегистрирован
           content:
@@ -426,35 +420,17 @@ paths:
               schema:
                 type: object
                 properties:
-                  error:
+                  statusCode:
+                      type: number
+                      example: 409
+                  status:
+                      type: string
+                      example: 'error'
+                  message:
                     type: string
-                    example: Conflict
+                    example: 'Пользователь с таким email уже зарегистрирован'
 
-  /auth/refresh:
-    post:
-      tags:
-        - Auth/Аутентификация
-      summary: Обновление токена
-      parameters:
-        - name: refreshToken
-          in: header
-          description: refreshToken
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          description: Успешное выполнение
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  newAccessToken:
-                    type: string
-                    example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-        '400':
-          description: невалидные данные
+
 
   /get_redirect_url:
     get:
